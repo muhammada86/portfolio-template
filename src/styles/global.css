@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-obsidian: #090b10;
+    --bg-surface: #0e131e;
+    --bg-elevated: #131a29;
+    --ink-primary: #f1f5f9;
+    --ink-secondary: #94a3b8;
+    --encipherer-blue: #60a5fa;
+    --encipherer-deep: #2563eb;
+    --hairline: rgba(241, 245, 249, 0.09);
+  }
+
+  html {
+    background-color: var(--bg-obsidian);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background: var(--encipherer-blue);
+    color: #090b10;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--encipherer-blue);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Creative Bold Marker Underline (glides cleanly below key headings on md+, never overlaps letters or menu) */
+#guiding-marker {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 10px;
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0;
+  transform-origin: left center;
+  will-change: transform, opacity;
+}
+
+@keyframes hairline-drop {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+  }
+  40% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  80% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0.4;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0;
+  }
+}
+
+.scroll-hairline {
+  animation: hairline-drop 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Floating Bottom-Left WhatsApp Button (appears after Hero) */
+#floating-whatsapp {
+  opacity: 0;
+  transform: translateY(18px) scale(0.92);
+  pointer-events: none;
+  transition:
+    opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+#floating-whatsapp[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Portrait Clip-Path GPU hint */
+#hero-portrait-wrap {
+  will-change: clip-path, opacity;
+}
+
+/* Katana Sword Diagonal Cut */
+.katana-line {
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* Header scroll visibility & Dynamic Island sliding pill */
+#site-header {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+#nav-sliding-pill {
+  transform-origin: left center;
+  will-change: transform, opacity;
+}
+
+/* Full-screen Mobile & Tablet Menu */
+#fullscreen-menu {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s ease;
+}
+
+#fullscreen-menu[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+#mobile-menu-btn .bar-top,
+#mobile-menu-btn .bar-bot {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+}
+
+#mobile-menu-btn[aria-expanded="true"] .bar-top {
+  transform: translateY(4px) rotate(45deg);
+}
+
+#mobile-menu-btn[aria-expanded="true"] .bar-bot {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+/* Breathing pulse for initial blank awareness */
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.1);
+  }
+}
+
+.awareness-pulse {
+  animation: pulse-soft 2.6s ease-in-out infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090b10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(96, 165, 250, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(96, 165, 250, 0.65);
+}

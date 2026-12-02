@@ -1,0 +1,26 @@
+---
+interface Props {
+  direction?: "down-right" | "up-right";
+}
+
+const { direction = "down-right" } = Astro.props;
+const angleClass = direction === "down-right" ? "rotate-[2.2deg]" : "-rotate-[2.2deg]";
+---
+
+<div
+  data-katana-cut
+  aria-hidden="true"
+  class="relative flex h-8 w-full items-center justify-center overflow-hidden sm:h-14 lg:h-20"
+>
+  <!-- Diagonal Katana Blade Slash -->
+  <div class={`relative w-[108%] ${angleClass}`}>
+    <div
+      class="katana-line h-[1px] w-full bg-gradient-to-r from-transparent via-[#60a5fa]/70 to-transparent"
+    >
+    </div>
+    <div
+      class="katana-line mt-[2px] h-[1px] w-3/4 bg-gradient-to-r from-transparent via-[#f1f5f9]/20 to-transparent"
+    >
+    </div>
+  </div>
+</div>

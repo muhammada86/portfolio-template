@@ -1,0 +1,150 @@
+---
+import { personalData } from "@/data/personal";
+---
+
+<!-- Sticky 3-Stage Cinematic Reveal:
+     Tighter 155svh runway on mobile, 195svh on desktop.
+     0% Scroll: Architectural opening hook
+     0% -> 45% Scroll: Spotlight reveals ONLY your face
+     45% -> 95% Scroll: Katana slash + full desk portrait + Name & Identity -->
+<section id="cinematic-hero" class="relative h-[155svh] w-full bg-[#090b10] lg:h-[195svh]">
+  <div class="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#090b10]">
+    <!-- Stage 0: Creative Architectural Opening Hook -->
+    <div
+      id="stage-awareness"
+      class="pointer-events-none absolute inset-0 z-30 flex items-center justify-center px-5"
+    >
+      <div
+        id="opening-frame"
+        class="relative flex w-full max-w-xl flex-col items-center px-6 py-10 text-center sm:px-12 sm:py-14"
+      >
+        <span class="absolute top-0 left-0 h-5 w-5 border-t border-l border-[#60a5fa]/70"></span>
+        <span class="absolute top-0 right-0 h-5 w-5 border-t border-r border-[#60a5fa]/70"></span>
+        <span class="absolute bottom-0 left-0 h-5 w-5 border-b border-l border-[#60a5fa]/70"></span>
+        <span class="absolute right-0 bottom-0 h-5 w-5 border-r border-b border-[#60a5fa]/70"></span>
+
+        <p data-intro-fade class="font-mono text-xs text-[#60a5fa]">
+          Since 2017 · Encipherer Technologies
+        </p>
+
+        <div class="mt-4 overflow-hidden sm:mt-5">
+          <p
+            data-intro-line
+            class="font-display text-3xl leading-[1.08] font-extrabold tracking-tight text-[#f1f5f9] sm:text-5xl"
+          >
+            Real software.
+          </p>
+        </div>
+        <div class="overflow-hidden">
+          <p
+            data-intro-line
+            class="font-display text-3xl leading-[1.08] font-extrabold tracking-tight text-[#60a5fa] sm:text-5xl"
+          >
+            Running in the wild.
+          </p>
+        </div>
+
+        <p
+          data-intro-fade
+          class="mt-4 max-w-[42ch] text-sm leading-relaxed text-[#94a3b8] sm:mt-5 sm:text-base"
+        >
+          Not mockups. Not toy demos. Systems handling live orders, real shops, and real revenue.
+        </p>
+
+        <div data-intro-fade class="mt-7 flex flex-col items-center gap-2.5 sm:mt-9">
+          <div class="h-8 w-[1px] overflow-hidden bg-white/15 sm:h-10">
+            <div class="scroll-hairline h-full w-full bg-[#60a5fa]"></div>
+          </div>
+          <span class="font-mono text-xs text-[#f1f5f9]">Scroll to meet the builder</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 1: Transparent Desk Portrait (Full dramatic scale on mobile, right-anchored on desktop) -->
+    <div
+      id="hero-portrait-wrap"
+      class="pointer-events-none absolute inset-0 z-10 flex items-end justify-center lg:justify-end"
+      style="opacity: 0; clip-path: circle(0% at 72% 31%);"
+    >
+      <img
+        id="hero-portrait-img"
+        src="/images/aqib-desk.png"
+        alt={personalData.name}
+        fetchpriority="high"
+        decoding="async"
+        class="relative w-[132vw] max-w-none object-contain object-bottom sm:w-[92vw] lg:mr-[-2vw] lg:max-h-[86svh] lg:w-auto lg:max-w-[66vw]"
+      />
+
+      <!-- Soft bottom fade so desk base melts cleanly into #090b10 -->
+      <div
+        aria-hidden="true"
+        class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#090b10] via-[#090b10]/45 to-transparent sm:h-20"
+      >
+      </div>
+    </div>
+
+    <!-- Katana Diagonal Glint slicing in before Name & Info -->
+    <div
+      id="hero-katana"
+      aria-hidden="true"
+      class="pointer-events-none absolute top-[50%] left-0 z-20 h-[1.5px] w-[72%] origin-left -rotate-[10deg] scale-x-0 bg-gradient-to-r from-[#60a5fa] via-[#f1f5f9]/70 to-transparent opacity-0 lg:top-[54%] lg:w-[58%] lg:-rotate-[12deg]"
+    >
+    </div>
+
+    <!-- Stage 2: Name & Identity (Balanced right above desk on mobile, centered-left on desktop) -->
+    <div
+      id="hero-identity"
+      class="relative z-20 mx-auto flex h-full w-full max-w-7xl items-start px-5 pt-28 opacity-0 sm:px-8 sm:pt-28 lg:items-center lg:px-10 lg:pt-0"
+      style="transform: translateY(36px);"
+    >
+      <div class="max-w-xl lg:max-w-2xl">
+        <h1 class="leading-[0.94] tracking-[-0.035em]">
+          <span class="block text-[clamp(2.5rem,11vw,5.75rem)] font-extrabold text-[#f1f5f9]">
+            Muhammad
+          </span>
+          <span class="mt-1 flex flex-wrap items-baseline gap-x-3 sm:gap-x-4">
+            <span class="text-[clamp(2.5rem,11vw,5.75rem)] font-extrabold text-[#60a5fa]">
+              Aqib
+            </span>
+            <span class="text-[clamp(1.1rem,4vw,2rem)] font-semibold text-[#94a3b8]">
+              Systems Architect
+            </span>
+          </span>
+        </h1>
+
+        <p class="mt-4 max-w-lg text-sm leading-relaxed text-[#94a3b8] sm:mt-6 sm:text-base lg:text-lg">
+          {personalData.tagline}
+        </p>
+
+        <div class="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-4">
+          <a
+            href={personalData.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-magnetic
+            data-cursor="Chat"
+            class="inline-flex items-center gap-2 rounded-full bg-[#f1f5f9] px-5 py-2.5 text-xs font-bold text-[#090b10] transition hover:bg-[#60a5fa] sm:px-7 sm:py-3.5 sm:text-sm"
+          >
+            <span>Discuss your project</span>
+            <span>↗</span>
+          </a>
+
+          <a
+            href="https://encipherer.com/portfolio"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="Open"
+            class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#090b10]/70 px-4 py-2.5 font-mono text-xs text-[#f1f5f9] backdrop-blur-md transition hover:border-[#60a5fa] hover:text-[#60a5fa] sm:px-6 sm:py-3.5"
+          >
+            <span>encipherer.com/portfolio</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <p class="mt-4 font-mono text-xs leading-relaxed text-[#94a3b8] sm:mt-6">
+          Full Stack Engineer since 2017 · React · Node.js · AWS · Azure · VPS · AI
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

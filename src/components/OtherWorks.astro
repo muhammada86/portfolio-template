@@ -1,0 +1,173 @@
+---
+const otherProducts = [
+  {
+    logo: "/logos/wearbill.png",
+    name: "WearBill",
+    type: "Offline-First Apparel & Retail Billing",
+    summary:
+      "Offline-first clothing & footwear billing platform with size/color matrix inventory, barcode scanning, and daily cash reconciliation—works smoothly with or without internet.",
+  },
+  {
+    logo: "/logos/leadscout.png",
+    name: "LeadScout Desktop Application",
+    type: "Cross-Platform Desktop Software",
+    summary:
+      "Native desktop lead discovery, AI-assisted enrichment, and structured CSV/Excel export engine built for B2B sales teams.",
+  },
+  {
+    logo: "/logos/encipherer-invoicing.png",
+    name: "Encipherer Invoicing Desktop App",
+    type: "Offline-First Desktop Software",
+    summary:
+      "Reliable offline-first SQLite billing, customer/supplier khata ledgers, and instant A4/thermal invoice generation.",
+  },
+];
+
+const otherProjects = [
+  {
+    name: "Aero Pigeons",
+    logo: "/logos/aeropigeons.png",
+    lightBg: false,
+    accent: "#facc15",
+    note: "Pigeon racing, pedigree & loft management app",
+  },
+  {
+    name: "Q Up Health",
+    logo: "/logos/qup-health.png",
+    lightBg: true,
+    note: "Patient check-in platform integrated with 80+ EMRs (Epic, Cerner) on Azure",
+    href: "https://quphealth.com",
+  },
+  {
+    name: "Diet Analyzer",
+    logo: "/logos/diet-analyzer.png",
+    lightBg: false,
+    accent: "#fbbf24",
+    note: "React Native + OpenAI product ingredient scanner & dietary advisor",
+  },
+  {
+    name: "Brands Vault",
+    note: "250+ fashion brands mobile directory on Google Play Store",
+    href: "https://play.google.com/store/apps/details?id=com.brandsvault&hl=en",
+  },
+  { name: "KEAK (NFT Mint Alert)", note: "Real-time Ethereum wallet & NFT mint tracker" },
+];
+---
+
+<section
+  id="other-works"
+  class="relative bg-[#0e131e] px-5 py-12 text-[#f1f5f9] sm:px-8 sm:py-20 lg:px-10 lg:py-28"
+>
+  <div class="mx-auto max-w-7xl space-y-12 sm:space-y-16 lg:space-y-20">
+    <div>
+      <h2 data-reveal class="text-3xl font-extrabold tracking-tight sm:text-5xl">
+        Other <span class="text-[#60a5fa]">Products</span>
+      </h2>
+
+      <div class="mt-6 grid gap-4 sm:mt-10 sm:gap-5 md:grid-cols-3">
+        {
+          otherProducts.map((prod, idx) => (
+            <div
+              data-reveal
+              data-delay={idx * 0.06}
+              class="rounded-2xl border border-white/10 bg-[#131a29] p-6 transition-colors hover:border-[#60a5fa]/45"
+            >
+              <div class="flex items-center gap-4">
+                <img
+                  src={prod.logo}
+                  alt={`${prod.name} logo`}
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                  class="h-12 w-12 shrink-0 rounded-xl object-contain"
+                />
+                <span class="font-mono text-xs text-[#60a5fa]">{prod.type}</span>
+              </div>
+              <h3 class="mt-4 text-xl font-bold text-[#f1f5f9]">{prod.name}</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#94a3b8]">{prod.summary}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div>
+      <h3 data-reveal class="text-2xl font-extrabold tracking-tight sm:text-3xl">
+        Additional Projects
+      </h3>
+
+      <div class="mt-6 divide-y divide-white/10 border-t border-b border-white/10">
+        {
+          otherProjects.map((item) => (
+            <div
+              data-reveal
+              class="flex flex-col justify-between gap-2 py-4 sm:flex-row sm:items-center"
+            >
+              <div class="flex items-center gap-3.5">
+                {item.logo && (
+                  <img
+                    src={item.logo}
+                    alt={`${item.name} logo`}
+                    width="36"
+                    height="36"
+                    loading="lazy"
+                    class:list={[
+                      "h-9 w-9 shrink-0 rounded-lg border border-white/10 p-1 object-contain",
+                      item.lightBg ? "bg-[#f1f5f9]" : "bg-[#090b10]",
+                    ]}
+                  />
+                )}
+                <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
+                  <span
+                    class="text-base font-bold"
+                    style={item.accent ? `color: ${item.accent}` : "color: #f1f5f9"}
+                  >
+                    {item.name}
+                  </span>
+                  <span class="text-sm text-[#94a3b8]">{item.note}</span>
+                </div>
+              </div>
+              {item.href && (
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="Open"
+                  class="font-mono text-xs text-[#60a5fa] transition hover:text-[#f1f5f9]"
+                >
+                  Live ↗
+                </a>
+              )}
+            </div>
+          ))
+        }
+      </div>
+
+      <div
+        data-reveal
+        class="mt-10 flex flex-col justify-between gap-5 rounded-2xl border border-white/12 bg-[#131a29] p-6 sm:flex-row sm:items-center sm:p-8"
+      >
+        <div>
+          <p data-focus-target class="text-xl font-bold text-[#f1f5f9] sm:text-2xl">
+            Want to see everything about my work &amp; company?
+          </p>
+          <p class="mt-1 text-sm text-[#94a3b8]">
+            Explore the full Encipherer Technologies showcase and case archive.
+          </p>
+        </div>
+
+        <a
+          href="https://encipherer.com/portfolio"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-magnetic
+          data-cursor="Open"
+          class="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-[#f1f5f9] px-6 py-3 text-xs font-bold text-[#090b10] transition hover:bg-[#60a5fa]"
+        >
+          <span>encipherer.com/portfolio</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

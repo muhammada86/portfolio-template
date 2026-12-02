@@ -1,139 +1,25 @@
-```markdown
-# Dynamic Portfolio Template
+# Muhammad Aqib — Portfolio (Astro + Three.js + GSAP)
 
-This is a dynamic portfolio template built with NextJS. By simply editing the object values in the `src/utils/data/` folder, you can quickly create and customize a portfolio tailored to your needs without any complex configurations. Everything is dynamic and easy to update!
+Personal engineering portfolio of **Muhammad Aqib**, Founder of **Encipherer Technologies** — built from scratch with **Astro 5**, **Tailwind CSS v4**, **Three.js**, **GSAP (ScrollTrigger)**, and **Lenis**.
 
----
+## Highlights
+- **Scroll-Reactive Three.js WebGL Stage**: Persistent 3D geometric core, orbital rings, and neural particle constellation that morphs with scroll depth and pointer parallax.
+- **GSAP + Lenis Motion Choreography**: Smooth inertial scrolling, word-by-word scroll-scrubbed manifesto, animated KPI counters, scroll-drawn experience timeline spine, magnetic CTAs, and 3D card tilt with spotlight glow.
+- **Interactive Projects Showcase**: Filterable 13+ projects (Kadenio POS, PrintLedger, CadensIQ, WearBill POS, LeadScout Desktop, Encipherer Invoicing, Scaneet, AeroPigeons, Online Sahulat, Q Up Health, Diet Analyzer, Brands Vault, KEAK) with expandable detail modal.
+- **Static Vercel-Ready Build**: Zero backend dependencies with direct phone CTA (`+92 305 630 2602`) and WhatsApp integration.
 
-## ✨ Features
-
-- Fully dynamic content
-- Easy to customize by editing JSON-like objects
-- Responsive design
-- Ready to deploy
-
----
-
-## 🚀 Quick Start
-
-### 1. Fork the Repository
-
-Click on the Fork button in the top-right corner of this repository to create your own copy.
-
-### 2. Clone the Repository
-
-After forking, clone the repository to your local machine:
-```
-
-```bash
-git clone https://github.com/muhammada86/portfolio-template.git
-```
-
-### 3. Navigate to the Project Directory
-
-```bash
-cd portfolio-template
-```
-
-### 4. Install Dependencies
-
-Make sure you have Node.js installed on your machine. Then run:
+## Local Development
 
 ```bash
 npm install
-```
-
-### 5. Run the Development Server
-
-Start the development server to preview your portfolio:
-
-```bash
 npm run dev
 ```
 
-Your portfolio should now be accessible at `http://localhost:3000` in your browser.
+Open [http://localhost:4321](http://localhost:4321).
 
----
-
-## 🛠️ How to Customize
-
-1. Open the `src/utils/data/` folder.
-
-2. Update the object values in the `personalData.ts` file:
-
-### Example of `personalData.ts`:
-
-```typescript
-export const personalData = {
-  name: "Your Name",
-  profile: "/profile.png", // Replace the image with your transparent public/profile.png
-  designation: "Your Designation",
-  description: `A short bio about yourself`,
-  experience: 5, // Years of experience
-  email: "your.email@example.com",
-  phone: "+123456789",
-  address: "Your Address",
-  github: "https://github.com/yourusername",
-  facebook: "https://www.facebook.com/yourusername",
-  linkedIn: "https://www.linkedin.com/in/yourusername/",
-  twitter: "https://twitter.com/yourusername",
-  stackOverflow: "https://stackoverflow.com/users/yourid",
-  leetcode: "https://leetcode.com/yourusername/",
-  devUsername: "yourDev.toUsername",
-  resume: "https://your-resume-link",
-};
-```
-
-3. Update the `metaData` object in the same file to personalize the website's metadata (title, description, and SEO keywords).
-
-### Example of `metaData`:
-
-```typescript
-export const metaData = {
-  title: "Your Name - Your Designation",
-  description: "A brief overview of your skills and expertise",
-  keywords: [
-    "Your Name",
-    "Your Designation",
-    "Portfolio Website",
-    "JavaScript Developer",
-  ],
-};
-```
-
-4. Save the file and reload your development server. Your custom portfolio is now ready!
-
-5. You have to integrate [Resend](https://resend.com/) to receive contact emails. You can signup and get the api key and add it in `.env` file.
-6. To update the icon.ico in src/app, you can generate it from [Fav Icon Generator](https://favicon.io/favicon-converter/)
-
----
-
-## 🌟 Deployment
-
-Once you're happy with your portfolio, deploy it to a hosting service like [Vercel](https://vercel.com/) or [Netlify](https://www.netlify.com/).
-
-### Example Deployment on Vercel:
-
-1. Push your changes to GitHub:
+## Production Build
 
 ```bash
-git add .
-git commit -m "Customized my portfolio"
-git push origin main
+npm run build
+npm run preview
 ```
-
-2. Go to [Vercel](https://vercel.com/) and import your repository.
-3. Follow the instructions to deploy.
-4. You will have to add resend API value in Vercel Environment Variable
-
-Your portfolio will be live in minutes!
-
----
-
-## 📄 License
-
-This project is open-source and available under the MIT License.
-
----
-
-🎉 Happy Coding!

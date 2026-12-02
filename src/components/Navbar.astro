@@ -1,0 +1,171 @@
+---
+import { personalData } from "@/data/personal";
+
+const navLinks = [
+  { id: "scaneet", label: "Scaneet OS", href: "#scaneet" },
+  { id: "kadenio", label: "Kadenio", href: "#kadenio" },
+  { id: "saas-suite", label: "SaaS", href: "#saas-suite" },
+  { id: "other-works", label: "Works", href: "#other-works" },
+  { id: "background", label: "Background", href: "#background" },
+  { id: "contact", label: "Contact", href: "#contact" },
+];
+---
+
+<header
+  id="site-header"
+  class="pointer-events-none fixed top-0 right-0 left-0 z-50 flex justify-center px-3 pt-4 opacity-0 sm:px-6 sm:pt-5"
+>
+  <!-- Sculpted Floating Dynamic Island Dock -->
+  <nav
+    id="site-nav"
+    data-scrolled="false"
+    aria-label="Primary"
+    class="pointer-events-auto relative flex w-full max-w-md items-center justify-between gap-2 rounded-full border border-white/12 bg-[#0d121d]/90 p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl lg:w-auto lg:max-w-none lg:gap-3"
+  >
+    <!-- Left: Portrait Avatar inside Live Circular Scroll-Progress Ring -->
+    <a
+      href="#cinematic-hero"
+      class="group relative z-50 flex items-center gap-2.5 rounded-full py-0.5 pr-3 pl-0.5 transition hover:bg-white/[0.04]"
+    >
+      <div class="relative flex h-10 w-10 shrink-0 items-center justify-center">
+        <!-- SVG Live Scroll Progress Ring around Portrait -->
+        <svg
+          class="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
+          viewBox="0 0 40 40"
+          aria-hidden="true"
+        >
+          <circle
+            cx="20"
+            cy="20"
+            r="18"
+            fill="none"
+            stroke="rgba(241, 245, 249, 0.14)"
+            stroke-width="2"
+          />
+          <circle
+            id="avatar-progress-ring"
+            cx="20"
+            cy="20"
+            r="18"
+            fill="none"
+            stroke="#60a5fa"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-dasharray="113.1"
+            stroke-dashoffset="113.1"
+          />
+        </svg>
+        <img
+          src="/android-chrome-192x192.png"
+          alt={personalData.name}
+          width="32"
+          height="32"
+          class="h-8 w-8 rounded-full object-cover"
+        />
+      </div>
+
+      <div class="leading-tight">
+        <span class="block font-display text-xs font-bold text-[#f1f5f9] sm:text-sm">
+          Muhammad Aqib
+        </span>
+        <span
+          id="nav-active-chapter"
+          class="block font-mono text-xs text-[#60a5fa]"
+        >
+          Encipherer
+        </span>
+      </div>
+    </a>
+
+    <!-- Center: Desktop Sliding-Pill Navigation Rail -->
+    <div
+      id="nav-links-rail"
+      class="relative hidden items-center rounded-full border border-white/[0.07] bg-[#090b10]/70 p-1 lg:flex"
+    >
+      <!-- GPU Sliding Pill Highlight -->
+      <span
+        id="nav-sliding-pill"
+        aria-hidden="true"
+        class="pointer-events-none absolute top-1 bottom-1 left-0 w-24 rounded-full bg-[#1b2538] opacity-0"
+      ></span>
+
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            data-nav-link={link.id}
+            class="relative z-10 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#94a3b8] transition-colors hover:text-[#f1f5f9]"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <!-- Right: WhatsApp Cap (Desktop) + Hamburger (Mobile & Tablet) -->
+    <div class="relative z-50 flex items-center gap-2">
+      <a
+        href={personalData.whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-magnetic
+        data-cursor="Chat"
+        class="hidden items-center gap-1.5 rounded-full bg-[#f1f5f9] px-4 py-2 text-xs font-bold text-[#090b10] transition hover:bg-[#60a5fa] lg:inline-flex"
+      >
+        <span>WhatsApp</span>
+        <span>↗</span>
+      </a>
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Toggle full screen menu"
+        aria-expanded="false"
+        aria-controls="fullscreen-menu"
+        class="inline-flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full border border-white/12 bg-[#131a29] transition hover:border-[#60a5fa] lg:hidden"
+      >
+        <span class="bar-top block h-[1.5px] w-4 bg-[#f1f5f9]"></span>
+        <span class="bar-bot block h-[1.5px] w-4 bg-[#60a5fa]"></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- Full-Screen Mobile & Tablet Menu -->
+<div
+  id="fullscreen-menu"
+  data-open="false"
+  aria-hidden="true"
+  class="fixed inset-0 z-[45] flex h-dvh w-screen flex-col justify-between bg-[#090b10] px-6 pt-28 pb-10 sm:px-12 sm:pt-32 lg:hidden"
+>
+  <div class="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center">
+    {
+      navLinks.map((link) => (
+        <a
+          href={link.href}
+          data-menu-item
+          class="group flex items-baseline justify-between border-b border-white/10 py-4 transition-colors hover:border-[#60a5fa]/50"
+        >
+          <span class="font-display text-3xl font-bold text-[#f1f5f9] transition-transform duration-300 group-hover:translate-x-2 group-hover:text-[#60a5fa] sm:text-5xl">
+            {link.label}
+          </span>
+          <span class="font-mono text-sm text-[#94a3b8] transition group-hover:text-[#60a5fa]">
+            →
+          </span>
+        </a>
+      ))
+    }
+  </div>
+
+  <div data-menu-item class="mx-auto mt-6 w-full max-w-2xl pt-4">
+    <a
+      href={personalData.whatsappHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#60a5fa] px-7 py-3.5 text-sm font-bold text-[#090b10] transition hover:bg-[#f1f5f9]"
+    >
+      <span>Discuss your project</span>
+      <span>↗</span>
+    </a>
+  </div>
+</div>
