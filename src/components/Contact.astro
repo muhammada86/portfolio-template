@@ -1,0 +1,92 @@
+---
+import { personalData } from "@/data/personal";
+
+const year = new Date().getFullYear();
+
+const socials = [
+  { label: "Encipherer Portfolio", href: "https://encipherer.com/portfolio" },
+  { label: "GitHub", href: personalData.github },
+  { label: "LinkedIn", href: personalData.linkedIn },
+  { label: "StackOverflow", href: personalData.stackOverflow },
+  { label: "LeetCode", href: personalData.leetcode },
+];
+---
+
+<section
+  id="contact"
+  class="relative bg-[#0e131e] px-4 pt-24 pb-14 text-[#f1f5f9] sm:px-8 md:pt-32 lg:px-10"
+>
+  <div class="mx-auto max-w-7xl">
+    <div class="pb-20 sm:pb-24">
+      <h2
+        data-reveal
+        data-focus-target
+        class="max-w-4xl text-[clamp(2.8rem,6.5vw,5.5rem)] leading-[0.95] font-extrabold tracking-[-0.035em]"
+      >
+        Discuss your <span class="text-[#60a5fa]">project.</span>
+      </h2>
+
+      <p data-reveal class="mt-7 max-w-[54ch] text-base leading-relaxed text-[#94a3b8] sm:text-xl">
+        {personalData.scopePromise}
+      </p>
+
+      <div data-reveal class="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <a
+          href={personalData.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-magnetic
+          data-cursor="Chat"
+          class="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#f1f5f9] px-9 py-4 text-base font-bold text-[#090b10] transition hover:bg-[#60a5fa] sm:w-auto"
+        >
+          <span>Chat on WhatsApp</span>
+          <span>↗</span>
+        </a>
+
+        <a
+          href={`mailto:${personalData.email}`}
+          data-cursor="Mail"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 px-7 py-4 text-sm font-medium text-[#f1f5f9] transition hover:border-[#60a5fa] hover:text-[#60a5fa] sm:w-auto"
+        >
+          <span>{personalData.email}</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+
+    <footer class="flex flex-col items-center justify-between gap-6 border-t border-white/10 pt-8 sm:flex-row">
+      <div class="text-center sm:text-left">
+        <p class="text-sm font-semibold text-[#f1f5f9]">
+          {personalData.name} · <span class="text-[#60a5fa]">{personalData.company}</span>
+        </p>
+        <p class="mt-1 font-mono text-xs text-[#8b9bb4]">
+          © {year} {personalData.address}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-5">
+        {
+          socials.map((s) => (
+            <a
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-mono text-xs text-[#94a3b8] transition hover:text-[#60a5fa]"
+            >
+              {s.label}
+            </a>
+          ))
+        }
+        <button
+          id="back-to-top"
+          type="button"
+          aria-label="Back to top"
+          data-magnetic
+          class="ml-1 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 text-[#60a5fa] transition hover:border-[#60a5fa] hover:bg-[#60a5fa] hover:text-[#090b10]"
+        >
+          ↑
+        </button>
+      </div>
+    </footer>
+  </div>
+</section>

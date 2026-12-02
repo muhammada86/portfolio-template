@@ -1,0 +1,75 @@
+---
+import { experiencesData } from "@/data/experience";
+import { skillCategories } from "@/data/skills";
+import { educationData } from "@/data/education";
+---
+
+<section
+  id="background"
+  class="relative bg-[#090b10] px-4 py-24 text-[#f1f5f9] sm:px-8 md:py-32 lg:px-10"
+>
+  <div class="mx-auto max-w-7xl space-y-20">
+    <div data-reveal class="flex flex-col justify-between gap-4 border-b border-white/10 pb-8 md:flex-row md:items-end">
+      <h2 data-focus-target class="text-[clamp(2.5rem,6vw,5rem)] leading-[0.95] font-extrabold tracking-[-0.035em]">
+        9+ Years <span class="text-[#60a5fa]">Building</span>
+      </h2>
+      <p class="font-mono text-xs text-[#94a3b8]">2017 – Present · Full-Stack, Cloud &amp; AI</p>
+    </div>
+
+    <div class="divide-y divide-white/10">
+      {
+        experiencesData.map((exp, idx) => (
+          <div
+            data-reveal
+            data-delay={idx * 0.04}
+            class="grid gap-2 py-6 md:grid-cols-12 md:items-baseline md:gap-6"
+          >
+            <span class="font-mono text-xs text-[#60a5fa] md:col-span-2">{exp.period}</span>
+            <div class="md:col-span-4">
+              <h3 class="text-base font-bold text-[#f1f5f9] sm:text-lg">{exp.title}</h3>
+              <p class="text-xs text-[#8b9bb4]">{exp.company}</p>
+            </div>
+            <p class="max-w-[62ch] text-sm leading-relaxed text-[#94a3b8] md:col-span-6">{exp.summary}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="grid gap-14 border-t border-white/10 pt-16 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <h3 data-reveal class="text-2xl font-extrabold tracking-tight sm:text-3xl">
+          Capabilities
+        </h3>
+        <div class="mt-6 space-y-5">
+          {
+            skillCategories.map((cat) => (
+              <div data-reveal class="border-b border-white/10 pb-4 last:border-b-0">
+                <h4 class="text-sm font-bold text-[#f1f5f9]">{cat.title}</h4>
+                <p class="mt-1.5 max-w-[58ch] font-mono text-xs leading-relaxed text-[#94a3b8]">
+                  {cat.items.join("  ·  ")}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <h3 data-reveal class="text-2xl font-extrabold tracking-tight sm:text-3xl">
+          Education
+        </h3>
+        <div class="mt-6 space-y-5">
+          {
+            educationData.map((edu) => (
+              <div data-reveal class="border-b border-white/10 pb-4 last:border-b-0">
+                <span class="font-mono text-xs text-[#60a5fa]">{edu.period}</span>
+                <h4 class="mt-1 text-base font-bold text-[#f1f5f9]">{edu.degree}</h4>
+                <p class="mt-0.5 text-sm text-[#94a3b8]">{edu.institution}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

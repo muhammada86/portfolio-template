@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#121118"/>
+  <radialGradient id="g1" cx="75%" cy="20%" r="65%">
+    <stop offset="0%" stop-color="#B8A9F5" stop-opacity="0.28"/>
+    <stop offset="100%" stop-color="#121118" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="800" height="500" fill="url(#g1)"/>
+  <!-- Outer App Window -->
+  <rect x="48" y="42" width="704" height="416" rx="16" fill="#181720" stroke="#F4F3F8" stroke-opacity="0.12"/>
+  <line x1="48" y1="88" x2="752" y2="88" stroke="#F4F3F8" stroke-opacity="0.08"/>
+  <circle cx="76" cy="65" r="5" fill="#F4F3F8" fill-opacity="0.22"/>
+  <circle cx="96" cy="65" r="5" fill="#F4F3F8" fill-opacity="0.22"/>
+  <circle cx="116" cy="65" r="5" fill="#B8A9F5"/>
+  <!-- Sidebar -->
+  <line x1="208" y1="88" x2="208" y2="458" stroke="#F4F3F8" stroke-opacity="0.08"/>
+  <rect x="72" y="114" width="112" height="12" rx="4" fill="#F4F3F8" fill-opacity="0.75"/>
+  <rect x="72" y="144" width="84" height="8" rx="4" fill="#F4F3F8" fill-opacity="0.18"/>
+  <rect x="72" y="168" width="96" height="8" rx="4" fill="#B8A9F5" fill-opacity="0.75"/>
+  <rect x="72" y="192" width="76" height="8" rx="4" fill="#F4F3F8" fill-opacity="0.18"/>
+  <rect x="72" y="216" width="90" height="8" rx="4" fill="#F4F3F8" fill-opacity="0.18"/>
+  <!-- KPI Metric Cards -->
+  <rect x="236" y="114" width="154" height="88" rx="12" fill="#0D0D10" stroke="#F4F3F8" stroke-opacity="0.09"/>
+  <rect x="254" y="132" width="54" height="7" rx="3.5" fill="#F4F3F8" fill-opacity="0.3"/>
+  <rect x="254" y="156" width="92" height="22" rx="5" fill="#F4F3F8" fill-opacity="0.9"/>
+  <rect x="406" y="114" width="154" height="88" rx="12" fill="#0D0D10" stroke="#B8A9F5" stroke-opacity="0.35"/>
+  <rect x="424" y="132" width="60" height="7" rx="3.5" fill="#B8A9F5" fill-opacity="0.8"/>
+  <rect x="424" y="156" width="86" height="22" rx="5" fill="#B8A9F5"/>
+  <rect x="576" y="114" width="148" height="88" rx="12" fill="#0D0D10" stroke="#F4F3F8" stroke-opacity="0.09"/>
+  <rect x="594" y="132" width="58" height="7" rx="3.5" fill="#F4F3F8" fill-opacity="0.3"/>
+  <rect x="594" y="156" width="80" height="22" rx="5" fill="#F4F3F8" fill-opacity="0.9"/>
+  <!-- Main Chart Canvas -->
+  <rect x="236" y="222" width="488" height="210" rx="12" fill="#0D0D10" stroke="#F4F3F8" stroke-opacity="0.09"/>
+  <path d="M262 390 C310 370, 340 310, 395 322 C450 334, 480 264, 540 278 C600 292, 640 245, 700 256" stroke="#B8A9F5" stroke-width="3" fill="none"/>
+  <path d="M262 390 C310 370, 340 310, 395 322 C450 334, 480 264, 540 278 C600 292, 640 245, 700 256 L700 412 L262 412 Z" fill="#B8A9F5" fill-opacity="0.12"/>
+  <circle cx="540" cy="278" r="5" fill="#F4F3F8"/>
+  <circle cx="700" cy="256" r="5" fill="#B8A9F5"/>
+</svg>
