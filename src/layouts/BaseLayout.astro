@@ -41,15 +41,9 @@ const { title = metaData.title, description = metaData.description } = Astro.pro
     />
   </head>
 
-  <body class="has-custom-cursor relative bg-[#090b10] text-[#f1f5f9]">
-    <!-- Subtle Custom Cursor (Desktop) -->
-    <div id="cursor-dot" aria-hidden="true"></div>
-    <div id="cursor-ring" data-state="default" aria-hidden="true">
-      <span id="cursor-label">Open</span>
-    </div>
-
-    <!-- Creative Bold Chisel-Tip Marker Line (glides cleanly underneath active key headings) -->
-    <div id="guiding-marker" aria-hidden="true">
+  <body class="relative bg-[#090b10] text-[#f1f5f9]">
+    <!-- Creative Bold Chisel-Tip Marker Line (tablet & desktop: glides cleanly underneath active key headings) -->
+    <div id="guiding-marker" aria-hidden="true" class="hidden md:block">
       <svg class="h-full w-full" viewBox="0 0 220 10" preserveAspectRatio="none" fill="none">
         <path
           d="M2 7.5 C58 4.2, 162 4.5, 218 2.5"

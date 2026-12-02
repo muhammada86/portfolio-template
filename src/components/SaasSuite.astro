@@ -5,11 +5,11 @@ const saasApps = [
     name: "Encipherer POS",
     domain: "pos.encipherer.com",
     href: "https://pos.encipherer.com",
-    role: "Point of Sale & Retail Operations",
+    role: "Offline-First Point of Sale & Retail Operations",
     accentColor: "#3b82f6",
     description:
-      "Fast, dependable cloud-backed Point-of-Sale suite engineered by Encipherer Technologies for modern retail billing, barcode checkout, thermal receipts, shift reconciliation, and real-time inventory control.",
-    stack: "React · TypeScript · Node.js · PostgreSQL · Thermal Printing · VPS",
+      "Fast, offline-first and cloud-synced Point-of-Sale suite engineered by Encipherer Technologies for modern retail billing, barcode checkout, thermal receipts, shift reconciliation, and inventory control—even when the internet drops.",
+    stack: "Offline-First · React · TypeScript · Node.js · PostgreSQL · Thermal Printing · VPS",
   },
   {
     logo: "/logos/printledger.png",
@@ -28,31 +28,31 @@ const saasApps = [
     name: "Cadensiq",
     domain: "cadensiq.encipherer.com",
     href: "https://cadensiq.encipherer.com",
-    role: "Intelligent Workflow & Cadence SaaS",
+    role: "Reviewed Email Outreach from Your Own Mailbox",
     accentColor: "#60a5fa",
     description:
-      "Encipherer Technologies platform engineered to bring operational clarity to recurring team workflows, smart cadence tracking, and AI-assisted productivity insights.",
-    stack: "React · TypeScript · Node.js · AI Prompt Engineering · OpenAI · Docker · VPS",
+      "Connect your business mailbox, import prospects, describe your offer in plain English, and launch AI-personalized outreach campaigns that you review and approve before a single email is sent.",
+    stack: "React · TypeScript · Node.js · SMTP/IMAP · AI Prompt Engineering · OpenAI · VPS",
   },
 ];
 ---
 
 <section
   id="saas-suite"
-  class="relative bg-[#090b10] px-4 py-24 text-[#f1f5f9] sm:px-8 md:py-32 lg:px-10"
+  class="relative bg-[#090b10] px-5 py-12 text-[#f1f5f9] sm:px-8 sm:py-20 lg:px-10 lg:py-28"
 >
   <div class="mx-auto max-w-7xl">
-    <h2 data-reveal data-focus-target class="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+    <h2 data-reveal data-focus-target class="text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
       More Own <span class="text-[#60a5fa]">SaaS Products</span>
     </h2>
 
-    <div class="mt-14 divide-y divide-white/10 border-t border-b border-white/10">
+    <div class="mt-8 divide-y divide-white/10 border-t border-b border-white/10 sm:mt-12">
       {
         saasApps.map((app, idx) => (
           <article
             data-reveal
             data-delay={idx * 0.06}
-            class="group grid gap-6 py-10 transition-colors hover:bg-white/[0.015] sm:px-4 lg:grid-cols-12 lg:items-center"
+            class="group grid gap-4 py-7 transition-colors hover:bg-white/[0.015] sm:gap-6 sm:px-4 sm:py-10 lg:grid-cols-12 lg:items-center"
           >
             <div class="flex items-center gap-5 lg:col-span-4">
               <div class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/12 bg-[#131a29] p-1.5">

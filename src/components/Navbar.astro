@@ -136,7 +136,7 @@ const navLinks = [
   id="fullscreen-menu"
   data-open="false"
   aria-hidden="true"
-  class="fixed inset-0 z-40 flex h-dvh w-screen flex-col justify-between bg-[#090b10] px-6 pt-28 pb-10 sm:px-12 sm:pt-32 lg:hidden"
+  class="fixed inset-0 z-[45] flex h-dvh w-screen flex-col justify-between bg-[#090b10] px-6 pt-28 pb-10 sm:px-12 sm:pt-32 lg:hidden"
 >
   <div class="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center">
     {
@@ -157,36 +157,12 @@ const navLinks = [
     }
   </div>
 
-  <div
-    data-menu-item
-    class="mx-auto mt-6 flex w-full max-w-2xl flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between"
-  >
-    <div class="flex items-center gap-3.5">
-      <img
-        src="/android-chrome-192x192.png"
-        alt={personalData.name}
-        width="44"
-        height="44"
-        class="h-11 w-11 rounded-full border border-white/15 object-cover"
-      />
-      <div>
-        <p class="text-sm font-semibold text-[#f1f5f9]">{personalData.company}</p>
-        <a
-          href="https://encipherer.com/portfolio"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="font-mono text-xs text-[#60a5fa]"
-        >
-          encipherer.com/portfolio ↗
-        </a>
-      </div>
-    </div>
-
+  <div data-menu-item class="mx-auto mt-6 w-full max-w-2xl pt-4">
     <a
       href={personalData.whatsappHref}
       target="_blank"
       rel="noopener noreferrer"
-      class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#60a5fa] px-7 py-3.5 text-sm font-bold text-[#090b10] transition hover:bg-[#f1f5f9] sm:w-auto"
+      class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#60a5fa] px-7 py-3.5 text-sm font-bold text-[#090b10] transition hover:bg-[#f1f5f9]"
     >
       <span>Discuss your project</span>
       <span>↗</span>

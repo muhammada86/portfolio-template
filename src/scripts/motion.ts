@@ -40,7 +40,8 @@ export function initMotionAndInteractions() {
 
   const moveMarkerToElement = (el: HTMLElement) => {
     const r = el.getBoundingClientRect();
-    const targetW = Math.min(340, Math.max(96, r.width * 0.55));
+    const maxAvail = Math.max(80, window.innerWidth - r.left - 24);
+    const targetW = Math.min(maxAvail, 320, Math.max(88, r.width * 0.55));
     setMarkerX?.(r.left);
     setMarkerY?.(r.bottom + 4);
     setMarkerScaleX?.(targetW / 220);
@@ -85,7 +86,7 @@ export function initMotionAndInteractions() {
         const isDesktop = window.innerWidth >= 1024;
         // Center spotlight directly on Muhammad Aqib's face in the transparent desk PNG
         const cx = isDesktop ? 72 : 53;
-        const cy = isDesktop ? 31 : 54;
+        const cy = isDesktop ? 31 : 66;
 
         // Stage 0 -> 1 (0.00 -> 0.16): Viewfinder expands & fades away cleanly
         if (awareness) {
@@ -318,6 +319,7 @@ export function initMotionAndInteractions() {
     menuBtn.setAttribute("aria-expanded", String(open));
 
     if (open) {
+      if (marker) marker.style.opacity = "0";
       document.body.style.overflow = "hidden";
       lenis?.stop();
       if (!prefersReducedMotion) {
@@ -367,57 +369,7 @@ export function initMotionAndInteractions() {
     });
   }
 
-  // 8. Custom Physics Cursor (Desktop)
-  const dot = document.getElementById("cursor-dot");
-  const ring = document.getElementById("cursor-ring");
-  const label = document.getElementById("cursor-label");
-
-  if (
-    dot &&
-    ring &&
-    !prefersReducedMotion &&
-    window.matchMedia("(pointer: fine)").matches &&
-    window.innerWidth >= 1024
-  ) {
-    gsap.set(dot, { xPercent: -50, yPercent: -50 });
-    gsap.set(ring, { xPercent: -50, yPercent: -50, scale: 0.48 });
-
-    const xDot = gsap.quickTo(dot, "x", { duration: 0.08, ease: "power3.out" });
-    const yDot = gsap.quickTo(dot, "y", { duration: 0.08, ease: "power3.out" });
-    const xRing = gsap.quickTo(ring, "x", { duration: 0.28, ease: "power3.out" });
-    const yRing = gsap.quickTo(ring, "y", { duration: 0.28, ease: "power3.out" });
-
-    let cursorVisible = false;
-    window.addEventListener(
-      "pointermove",
-      (e) => {
-        if (!cursorVisible) {
-          dot.style.opacity = "1";
-          ring.style.opacity = "1";
-          cursorVisible = true;
-        }
-        xDot(e.clientX);
-        yDot(e.clientY);
-        xRing(e.clientX);
-        yRing(e.clientY);
-      },
-      { passive: true }
-    );
-
-    document.querySelectorAll<HTMLElement>("[data-cursor]").forEach((el) => {
-      el.addEventListener("pointerenter", () => {
-        if (label) label.textContent = el.dataset.cursor || "Open";
-        ring.setAttribute("data-state", "active");
-        gsap.to(ring, { scale: 1, duration: 0.25, ease: "power2.out" });
-      });
-      el.addEventListener("pointerleave", () => {
-        ring.setAttribute("data-state", "default");
-        gsap.to(ring, { scale: 0.48, duration: 0.25, ease: "power2.out" });
-      });
-    });
-  }
-
-  // 9. Magnetic CTAs (Desktop)
+  // 8. Magnetic CTAs (Desktop)
   if (!prefersReducedMotion && window.innerWidth >= 1024) {
     document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((btn) => {
       btn.addEventListener("pointermove", (e) => {

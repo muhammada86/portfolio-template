@@ -52,7 +52,7 @@
   }
 }
 
-/* Creative Bold Marker Underline (glides cleanly below key headings, never overlaps letters) */
+/* Creative Bold Marker Underline (glides cleanly below key headings on md+, never overlaps letters or menu) */
 #guiding-marker {
   position: fixed;
   top: 0;
@@ -60,7 +60,7 @@
   width: 220px;
   height: 10px;
   pointer-events: none;
-  z-index: 35;
+  z-index: 25;
   opacity: 0;
   transform-origin: left center;
   will-change: transform, opacity;
@@ -159,75 +159,6 @@
 
 #mobile-menu-btn[aria-expanded="true"] .bar-bot {
   transform: translateY(-4px) rotate(-45deg);
-}
-
-/* Subtle Custom Cursor (Desktop) */
-@media (pointer: fine) and (min-width: 1024px) {
-  body.has-custom-cursor {
-    cursor: none;
-  }
-  body.has-custom-cursor a,
-  body.has-custom-cursor button {
-    cursor: none;
-  }
-}
-
-#cursor-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: #f1f5f9;
-  pointer-events: none;
-  z-index: 95;
-  transform: translate(-50%, -50%);
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-
-#cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 72px;
-  height: 72px;
-  border-radius: 999px;
-  border: 1px solid rgba(96, 165, 250, 0.55);
-  pointer-events: none;
-  z-index: 94;
-  transform: translate(-50%, -50%) scale(0.48);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition:
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    opacity 0.25s ease;
-}
-
-#cursor-ring[data-state="active"] {
-  transform: translate(-50%, -50%) scale(1);
-  background-color: #60a5fa;
-  border-color: #60a5fa;
-}
-
-#cursor-ring[data-state="active"] #cursor-label {
-  opacity: 1;
-  transform: scale(1);
-}
-
-#cursor-label {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  color: #090b10;
-  opacity: 0;
-  transform: scale(0.8);
-  transition: opacity 0.2s ease, transform 0.22s ease;
 }
 
 /* Breathing pulse for initial blank awareness */
